@@ -35,7 +35,7 @@ create table public.lesson_bookings (
       'technical_interruption'
     )
   ),
-  room_token text not null unique default encode(gen_random_bytes(16), 'hex'),
+  room_token text not null unique default encode(extensions.gen_random_bytes(16), 'hex'),
   created_at timestamptz not null default now(),
   check (scheduled_end > scheduled_start),
   -- Prevent overlapping active bookings for the same tutor
