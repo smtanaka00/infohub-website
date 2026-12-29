@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Compass, GraduationCap, Home } from "lucide-react";
+import { ArrowUpRight, Briefcase, CheckCircle2, Compass, Target } from "lucide-react";
 import { InfoHubMark } from "@/components/brand/InfoHubLogo";
 
 interface JourneyStep {
@@ -54,8 +54,36 @@ export function HeroBridgeIllustration({
 }) {
   const steps: JourneyStep[] = [
     {
-      id: "discover",
+      id: "consult",
       step: "01",
+      label: "Consult",
+      title: "Book admissions & scholarship consultancy",
+      outcome:
+        "Work one-on-one with our consultants on university shortlisting, applications, scholarship strategy, and interview prep—clear deliverables, transparent timelines.",
+      metric: "Paid Consultancy",
+      metricSub: "Shortlist to offer support",
+      href: "/services",
+      cta: "Book a Consultation",
+      accent: "primary",
+      icon: Briefcase,
+    },
+    {
+      id: "coach",
+      step: "02",
+      label: "Coaching",
+      title: "Join structured coaching cohorts",
+      outcome:
+        "Form 3 to graduate programmes—Raising Achievers, Pre-University Coaching, and Gap Year to Greatness—with modules, mentor feedback, and certificates.",
+      metric: "Coaching Cohorts",
+      metricSub: "Form 3 → graduate readiness",
+      href: "/mentorship",
+      cta: "Explore Coaching",
+      accent: "secondary",
+      icon: Target,
+    },
+    {
+      id: "discover",
+      step: "03",
       label: "Discover",
       title: "Find verified scholarships & universities",
       outcome:
@@ -64,36 +92,8 @@ export function HeroBridgeIllustration({
       metricSub: "Verified global & Zim pathways",
       href: "/opportunities",
       cta: "Browse Opportunities",
-      accent: "primary",
-      icon: Compass,
-    },
-    {
-      id: "prepare",
-      step: "02",
-      label: "Prepare",
-      title: "Learn with 0%-commission tutors",
-      outcome:
-        "Book vetted ZIMSEC, Cambridge & IB tutors via EcoCash USD. Tutors keep 100% of every lesson fee.",
-      metric: "0% Platform Fee",
-      metricSub: "100% goes directly to tutors",
-      href: "/tutor",
-      cta: "Find a Tutor",
-      accent: "secondary",
-      icon: GraduationCap,
-    },
-    {
-      id: "arrive",
-      step: "03",
-      label: "Arrive",
-      title: "Travel safely with Host Families",
-      outcome:
-        "Need a safe place in Harare or Bulawayo for exams, passports, or interviews? Stay free with vetted hosts.",
-      metric: "All 10 Provinces",
-      metricSub: "Strictly free volunteer stays",
-      href: "/host-families",
-      cta: "Explore Host Families",
       accent: "accent",
-      icon: Home,
+      icon: Compass,
     },
   ];
 
