@@ -1,0 +1,86 @@
+{
+  "project": "Info Hub Zimbabwe",
+  "tagline": "Bridging the Information Gap. Turning information into opportunities.",
+  "activePhase": "completed",
+  "lastUpdated": "2026-12-29",
+  "phases": [
+    {
+      "id": "phase-0",
+      "title": "Foundation, Design System & Progress Architecture",
+      "status": "done",
+      "spec": "docs/phases/phase-0.md"
+    },
+    {
+      "id": "phase-1",
+      "title": "Public Platform, Opportunities Hub, College Search & SEO",
+      "status": "done",
+      "spec": "docs/phases/phase-1.md"
+    },
+    {
+      "id": "phase-2",
+      "title": "Auth, RBAC, Central Database & Role Dashboards",
+      "status": "done",
+      "spec": "docs/phases/phase-2.md"
+    },
+    {
+      "id": "phase-3",
+      "title": "Info Hub Tutor Marketplace & Embedded Video",
+      "status": "done",
+      "spec": "docs/phases/phase-3.md"
+    },
+    {
+      "id": "phase-4",
+      "title": "EcoCash USD Payments, Automated Payouts & Rewards",
+      "status": "done",
+      "spec": "docs/phases/phase-4.md"
+    },
+    {
+      "id": "phase-5",
+      "title": "Paid Mentorship LMS (Student Learning Portal) & Parent Dashboard",
+      "status": "done",
+      "spec": "docs/phases/phase-5.md"
+    },
+    {
+      "id": "phase-6",
+      "title": "Opportunity Champions, Donor Matching & Host Families Network",
+      "status": "done",
+      "spec": "docs/phases/phase-6.md"
+    },
+    {
+      "id": "phase-7",
+      "title": "Security Audit, Performance, Acceptance Testing & Handover",
+      "status": "done",
+      "spec": "docs/phases/phase-7.md"
+    },
+    {
+      "id": "phase-8",
+      "title": "Blue & Purple Brand Recolor, Dark Mode, Responsive Hardening & SEO Visibility",
+      "status": "done",
+      "spec": "docs/phases/phase-8.md"
+    },
+    {
+      "id": "phase-9",
+      "title": "University Search 2.0 \u2014 Broader Directory, Relevance Search & Dedicated Page",
+      "status": "done",
+      "spec": "docs/phases/phase-9.md"
+    },
+    {
+      "id": "phase-10",
+      "title": "Saved Universities, Saved Searches & Comparison",
+      "status": "done",
+      "spec": "docs/phases/phase-10.md"
+    }
+  ],
+  "externalDependencies": [
+    {
+      "name": "EcoCash Online Payments / Merchant-to-Subscriber API",
+      "status": "requires_business_approval_and_fees",
+      "notes": "Unavoidable third-party payment rails for ZW; Info Hub charges 0% commission, fees transparently allocated."
+    },
+    {
+      "name": "SMS / WhatsApp Business API",
+      "status": "optional_paid_beyond_email",
+      "notes": "Email via Resend free tier (3,000/mo) first; SMS/WhatsApp added only when approved."
+    }
+  ]
+}
