@@ -88,7 +88,7 @@ export function createSocialImage() {
             fontSize: 26,
           }}
         >
-          <div>infohubzim.com</div>
+          <div>infohubzim.org</div>
           <div
             style={{ width: 140, height: 10, backgroundColor: "#F59E0B" }}
           />

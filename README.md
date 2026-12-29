@@ -76,6 +76,9 @@ The seed script is idempotent. It refuses non-local Supabase URLs unless
 - **Classrooms** use random database room tokens, not guessable slugs.
 
 ## Admin Console & Account Lifecycle
+- **Admin entry:** signing in with an active admin role lands on `/admin`; an
+  **Admin** link appears in the header and dashboard only for admin accounts.
+  Non-admins and signed-out visitors never see it.
 - **`/admin`** is role-gated and includes: overview, roles (super admin), tutor
   verification, champion/host approval, donor verification, referral review,
   parent-link approval, contact inbox, LMS enrolment activation and read-only

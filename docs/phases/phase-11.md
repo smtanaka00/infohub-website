@@ -21,6 +21,8 @@ Role-gated by active admin roles (`admin_content`, `admin_programme`,
 `admin_tutor_verification`, `admin_finance`, `super_admin`). Unauthenticated or
 non-admin users get a 404-style "restricted" page, never the data.
 
+- [x] Admin sign-in redirects to `/admin`; an Admin link appears in the header and
+      dashboard only for active admin roles (hidden from everyone else).
 - [x] `/admin` overview with live counts (pending roles, tutors, champions,
       hosts, donors, referrals, enquiries, active enrolments).
 - [x] **Roles** — activate / suspend / revoke `user_roles`; super-admin only.
@@ -154,6 +156,9 @@ non-admin users get a 404-style "restricted" page, never the data.
 - Parent link: seeded request approved; the parent then sees the second linked student — pass.
 - Legal pages render with canonicals, are in the sitemap, and private routes are disallowed in `robots.txt`.
 - Regression: public routes, student dashboard/LMS, tutor marketplace, admin overview/queues/payments — pass.
+- Admin entry: admin sign-in lands on `/admin`, the header/dashboard Admin link is
+  visible to admins and absent for students/signed-out visitors; `/admin` is
+  restricted server-side — pass.
 - Test-harness note: two admin overview assertions were case-sensitive against CSS-uppercased labels (`PENDING ROLES`); the rendered labels are correct.
 
 ## Deferred after this phase

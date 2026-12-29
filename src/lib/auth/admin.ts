@@ -4,14 +4,9 @@ import {
   type SessionUser,
 } from "@/lib/auth/session";
 import type { AppRole } from "@/lib/auth/roles";
+import { ADMIN_ROLE_NAMES } from "@/lib/auth/admin-access";
 
-export const ADMIN_ROLES: AppRole[] = [
-  "admin_content",
-  "admin_programme",
-  "admin_tutor_verification",
-  "admin_finance",
-  "super_admin",
-];
+export const ADMIN_ROLES: AppRole[] = ADMIN_ROLE_NAMES;
 
 export const ROLE_ADMIN_CONTENT: AppRole[] = ["admin_content", "super_admin"];
 export const ROLE_ADMIN_PROGRAMME: AppRole[] = [

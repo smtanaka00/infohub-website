@@ -19,6 +19,7 @@ import {
   type SessionUser,
 } from "@/lib/auth/session";
 import { ROLE_DIRECTORY, type AppRole } from "@/lib/auth/roles";
+import { ADMIN_ROLES } from "@/lib/auth/admin";
 import { getDashboardData, type DashboardData } from "@/lib/data/dashboard";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/actions/auth";
@@ -55,6 +56,9 @@ function formatDate(value: string) {
 
 function roleLinks(roles: AppRole[]) {
   const links: Array<{ href: string; label: string }> = [];
+  if (ADMIN_ROLES.some((role) => roles.includes(role))) {
+    links.push({ href: "/admin", label: "Admin Console" });
+  }
   if (roles.includes("student") || roles.includes("parent")) {
     links.push({ href: "/portal/learning", label: "Learning Portal" });
   }

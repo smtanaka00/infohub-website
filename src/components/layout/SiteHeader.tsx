@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { InfoHubLogo } from "@/components/brand/InfoHubLogo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { AdminHeaderLink } from "@/components/layout/AdminHeaderLink";
 
 const NAV_LINKS = [
   { href: "/opportunities", label: "Opportunities" },
@@ -133,6 +134,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2.5 xl:flex">
+          <Suspense fallback={null}>
+            <AdminHeaderLink />
+          </Suspense>
           <ThemeToggle />
           <Link
             href="/dashboard"
@@ -196,6 +200,11 @@ export function SiteHeader() {
             >
               Portal
             </Link>
+            <div onClick={closeMenu}>
+              <Suspense fallback={null}>
+                <AdminHeaderLink variant="mobile" />
+              </Suspense>
+            </div>
             <div className="mt-2">
               <ThemeToggle
                 variant="row"

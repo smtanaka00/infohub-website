@@ -149,7 +149,7 @@ export const OPPORTUNITIES: Opportunity[] = [
     summary:
       "12-month rotational graduate programme covering backend engineering, QA, and product analytics in Harare.",
     eligibility: "Recent Computer Science, Engineering, or Mathematics graduates (2025–2026).",
-    officialUrl: "https://infohubzim.com/opportunities",
+    officialUrl: "https://infohubzim.org/opportunities",
   },
   {
     id: "poland-nawa-2027",
@@ -183,6 +183,6 @@ export const OPPORTUNITIES: Opportunity[] = [
     summary:
       "Hands-on solar PV installation, battery sizing, and off-grid maintenance apprenticeship across Harare, Bulawayo, and Mutare.",
     eligibility: "O-Level or A-Level graduates with passes in Mathematics and Physical Science.",
-    officialUrl: "https://infohubzim.com/opportunities",
+    officialUrl: "https://infohubzim.org/opportunities",
   },
 ];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://infohubzim.com";
+export const SITE_URL = "https://infohubzim.org";
 export const SITE_NAME = "Info Hub Zimbabwe";
 export const SITE_TAGLINE = "Bridging the Information Gap";
 export const DEFAULT_DESCRIPTION =
@@ -23,7 +23,7 @@ interface BuildMetadataInput {
 /**
  * Single source of truth for page metadata: title, description, canonical,
  * OpenGraph, Twitter and robots. `metadataBase` in the root layout resolves
- * relative image URLs to https://infohubzim.com.
+ * relative image URLs to https://infohubzim.org.
  */
 export function buildMetadata({
   title,

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, AlertCircle } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { isAdminRole } from "@/lib/auth/admin-access";
 import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -34,13 +35,35 @@ export default function LoginPage() {
       email,
       password,
     });
-    setLoading(false);
 
     if (authError) {
+      setLoading(false);
       setError(authError.message);
       return;
     }
-    router.push("/dashboard");
+
+    // Admins land directly in the operations console; everyone else keeps
+    // the standard dashboard. The route remains server-protected.
+    let destination = "/dashboard";
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user) {
+      const { data: roles } = await supabase
+        .from("user_roles")
+        .select("role, status")
+        .eq("user_id", user.id);
+      if (
+        (roles ?? []).some(
+          (row) => row.status === "active" && isAdminRole(row.role)
+        )
+      ) {
+        destination = "/admin";
+      }
+    }
+
+    setLoading(false);
+    router.push(destination);
     router.refresh();
   };
 

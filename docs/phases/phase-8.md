@@ -109,7 +109,7 @@ These are recorded in [ADR 002](../adr/002-blue-purple-brand-system-and-dark-mod
 - [x] Metadata audit for all 23 routes (title, description, canonical, OG, Twitter).
   - Missing today: `/` (uses root defaults), `/login`, `/register`, `/portal/champions`, `/portal/donors`, `/portal/host-families`.
 - [x] Unique 50–60 char titles and 140–160 char descriptions per public route; keyword-led but human.
-- [x] `alternates.canonical` on every public route using `metadataBase` (`https://infohubzim.com`).
+- [x] `alternates.canonical` on every public route using `metadataBase` (`https://infohubzim.org`).
 - [x] `noindex` for `/dashboard`, `/portal/*`, `/login`, `/register`, `/classroom/*`, `/api/*`.
 - [x] Branded OG/Twitter images via `opengraph-image.tsx` + `twitter-image.tsx` (blue/purple editorial composition, no gradient).
 - [x] JSON-LD via a reusable `<JsonLd>` component:
