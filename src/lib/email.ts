@@ -19,7 +19,7 @@ export async function sendEmail(input: EmailInput): Promise<EmailResult> {
   if (!apiKey) return { sent: false, reason: "not_configured" };
 
   const from =
-    process.env.EMAIL_FROM ?? "Info Hub Zimbabwe <noreply@infohubzim.com>";
+    process.env.EMAIL_FROM ?? "Info Hub Zimbabwe <noreply@infohubzim.org>";
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
@@ -56,7 +56,7 @@ export async function notifyNewEnquiry(input: {
   message: string;
 }): Promise<EmailResult> {
   const to =
-    process.env.CONTACT_NOTIFICATION_EMAIL ?? "info@infohubzim.com";
+    process.env.CONTACT_NOTIFICATION_EMAIL ?? "info@infohubzim.org";
   return sendEmail({
     to,
     subject: `New Info Hub enquiry: ${input.topic}`,

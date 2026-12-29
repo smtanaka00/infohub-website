@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in Info Hub Zimbabwe, please **do not open a public GitHub issue**. Instead:
 - Use **GitHub Private Vulnerability Reporting** under the **Security** tab of this repository, or
-- Email **info@infohubzim.com** with `[SECURITY]` in the subject line, steps to reproduce, and potential impact.
+- Email **info@infohubzim.org** with `[SECURITY]` in the subject line, steps to reproduce, and potential impact.
 
 ---
 

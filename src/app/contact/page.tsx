@@ -47,7 +47,7 @@ export default function ContactPage() {
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-secondary-text" />
               <div>
                 <p className="font-semibold text-ink">Enquiries</p>
-                <p className="text-ink-muted">info@infohubzim.com</p>
+                <p className="text-ink-muted">info@infohubzim.org</p>
               </div>
             </div>
             <div className="flex items-start gap-3">

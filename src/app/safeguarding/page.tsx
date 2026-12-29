@@ -73,8 +73,8 @@ export default function SafeguardingPage() {
             body: (
               <p>
                 Report any safeguarding concern immediately to{" "}
-                <a href="mailto:info@infohubzim.com" className="font-semibold text-primary-text underline">
-                  info@infohubzim.com
+                <a href="mailto:info@infohubzim.org" className="font-semibold text-primary-text underline">
+                  info@infohubzim.org
                 </a>
                 . Include the people involved, what happened, and any immediate
                 risk. If someone is in immediate danger, contact the relevant

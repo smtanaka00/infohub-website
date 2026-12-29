@@ -31,8 +31,8 @@ export default function PrivacyPage() {
                 Info Hub Zimbabwe is an education, opportunities and development
                 consultancy based in Harare, Zimbabwe. Questions about this
                 policy can be sent to{" "}
-                <a href="mailto:info@infohubzim.com" className="font-semibold text-primary-text underline">
-                  info@infohubzim.com
+                <a href="mailto:info@infohubzim.org" className="font-semibold text-primary-text underline">
+                  info@infohubzim.org
                 </a>
                 .
               </p>
@@ -115,8 +115,8 @@ export default function PrivacyPage() {
                   your account page
                 </a>{" "}
                 or email{" "}
-                <a href="mailto:info@infohubzim.com" className="font-semibold text-primary-text underline">
-                  info@infohubzim.com
+                <a href="mailto:info@infohubzim.org" className="font-semibold text-primary-text underline">
+                  info@infohubzim.org
                 </a>
                 . We may need to verify your identity before acting.
               </p>

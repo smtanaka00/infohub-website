@@ -129,10 +129,10 @@ export default async function AccountPage() {
               Accounts with tutor, champion, host, donor or administrator roles
               cannot be self-deleted. Email{" "}
               <a
-                href="mailto:info@infohubzim.com"
+                href="mailto:info@infohubzim.org"
                 className="font-semibold text-primary-text underline"
               >
-                info@infohubzim.com
+                info@infohubzim.org
               </a>{" "}
               and we will delete it safely.
             </p>

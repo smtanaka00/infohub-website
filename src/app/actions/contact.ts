@@ -42,7 +42,7 @@ export async function submitContact(formData: FormData): Promise<ActionState> {
     return {
       ok: false,
       error:
-        "We could not save your enquiry. Please try again or email info@infohubzim.com.",
+        "We could not save your enquiry. Please try again or email info@infohubzim.org.",
     };
   }
 

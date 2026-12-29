@@ -160,7 +160,7 @@ export function TutorOnboardingView({
       )}
       {status === "rejected" && (
         <div className="rounded-xl border border-danger/30 bg-danger/10 p-3.5 text-xs text-danger">
-          Your tutor application was not approved. Email info@infohubzim.com if
+          Your tutor application was not approved. Email info@infohubzim.org if
           you would like to appeal.
         </div>
       )}

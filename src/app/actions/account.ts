@@ -88,7 +88,7 @@ export async function deleteAccount(
     return {
       ok: false,
       error:
-        "Accounts with tutor, champion, host, donor or administrator roles cannot be self-deleted because they may hold bookings, referrals or financial records. Email info@infohubzim.com and we will delete it safely.",
+        "Accounts with tutor, champion, host, donor or administrator roles cannot be self-deleted because they may hold bookings, referrals or financial records. Email info@infohubzim.org and we will delete it safely.",
     };
   }
 
@@ -108,14 +108,14 @@ export async function deleteAccount(
     return {
       ok: false,
       error:
-        "Your account has payment records. Email info@infohubzim.com so we can delete it without losing financial history.",
+        "Your account has payment records. Email info@infohubzim.org so we can delete it without losing financial history.",
     };
   }
   if ((bookings ?? 0) > 0) {
     return {
       ok: false,
       error:
-        "Cancel your active lesson bookings before deleting your account, or email info@infohubzim.com for help.",
+        "Cancel your active lesson bookings before deleting your account, or email info@infohubzim.org for help.",
     };
   }
 
@@ -127,7 +127,7 @@ export async function deleteAccount(
     return {
       ok: false,
       error:
-        "We could not delete the account automatically. Email info@infohubzim.com and we will complete it.",
+        "We could not delete the account automatically. Email info@infohubzim.org and we will complete it.",
     };
   }
 

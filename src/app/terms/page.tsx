@@ -114,8 +114,8 @@ export default function TermsPage() {
               <p>
                 We may update these terms and will publish the new date on this
                 page. Questions can be sent to{" "}
-                <a href="mailto:info@infohubzim.com" className="font-semibold text-primary-text underline">
-                  info@infohubzim.com
+                <a href="mailto:info@infohubzim.org" className="font-semibold text-primary-text underline">
+                  info@infohubzim.org
                 </a>
                 . These terms are governed by the laws of Zimbabwe.
               </p>
