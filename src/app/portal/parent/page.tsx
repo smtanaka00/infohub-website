@@ -3,7 +3,11 @@ import { Award, Calendar, Lock, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { getSessionUser } from "@/lib/auth/session";
-import { getParentData } from "@/lib/data/parent";
+import {
+  getParentData,
+  type ParentLinkRequestView,
+} from "@/lib/data/parent";
+import { ParentLinkRequestForm } from "@/components/portal/ParentLinkRequestForm";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -13,6 +17,57 @@ export const metadata = buildMetadata({
   path: "/portal/parent",
   noIndex: true,
 });
+
+function LinkSection({
+  requests,
+  canRequest,
+}: {
+  requests: ParentLinkRequestView[];
+  canRequest: boolean;
+}) {
+  return (
+    <section className="mt-6 rounded-2xl border border-line bg-surface p-6">
+      <h2 className="font-display text-xl font-bold text-ink">
+        Link a student
+      </h2>
+      <p className="mt-1 text-xs text-ink-muted">
+        Requests are reviewed by Info Hub and only become active after the
+        student&apos;s consent is verified.
+      </p>
+      {canRequest ? (
+        <div className="mt-4">
+          <ParentLinkRequestForm />
+        </div>
+      ) : (
+        <p className="mt-3 rounded-xl border border-line bg-canvas p-3 text-xs text-ink-muted">
+          A parent or guardian role is required to request a link. Register with
+          the Parent role or contact Info Hub.
+        </p>
+      )}
+      {requests.length > 0 && (
+        <ul className="mt-4 divide-y divide-line">
+          {requests.map((request) => (
+            <li
+              key={request.id}
+              className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+            >
+              <div>
+                <p className="font-semibold text-ink">{request.studentEmail}</p>
+                <p className="text-xs text-ink-muted">
+                  {request.relationship}
+                  {request.adminNotes ? ` · ${request.adminNotes}` : ""}
+                </p>
+              </div>
+              <span className="font-mono text-xs capitalize text-ink-muted">
+                {request.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 function formatDate(value: string) {
   return new Date(value).toLocaleString("en-ZW", {
@@ -29,7 +84,7 @@ async function ParentContent() {
   const user = await getSessionUser();
   const data = user
     ? await getParentData(user.id)
-    : { students: [], bookings: [], rewardsByStudent: [] };
+    : { students: [], bookings: [], rewardsByStudent: [], linkRequests: [] };
 
   if (!user) {
     return (
@@ -75,8 +130,13 @@ async function ParentContent() {
     );
   }
 
+  const canRequest = (user.roles ?? []).some(
+    (entry) => entry.role === "parent" && entry.status === "active"
+  );
+
   if (data.students.length === 0) {
     return (
+      <>
       <div className="mt-8 rounded-2xl border border-line bg-surface p-8">
         <ShieldCheck className="h-7 w-7 text-primary-text" />
         <h2 className="mt-3 font-display text-2xl font-bold text-ink">
@@ -95,6 +155,8 @@ async function ParentContent() {
           </ButtonLink>
         </div>
       </div>
+      <LinkSection requests={data.linkRequests} canRequest={canRequest} />
+      </>
     );
   }
 
@@ -179,6 +241,7 @@ async function ParentContent() {
           </ul>
         )}
       </section>
+      <LinkSection requests={data.linkRequests} canRequest={canRequest} />
     </div>
   );
 }

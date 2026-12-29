@@ -43,6 +43,11 @@ All demo accounts use the password **`InfoHubDemo!2026`**:
 | `demo.champion@infohubzim.test` | Approved Opportunity Champion with referrals/reports |
 | `demo.host@infohubzim.test` | Approved Host Family |
 | `demo.donor@infohubzim.test` | Verified donor with a commitment |
+| `demo.admin@infohubzim.test` | Super administrator for `/admin` |
+| `demo.student2@infohubzim.test` | Student with no enrolment (LMS activation demo) |
+| `demo.pendingtutor@infohubzim.test` | Pending tutor for verification demo |
+| `demo.pendinghost@infohubzim.test` | Pending host for approval demo |
+| `demo.pendingdonor@infohubzim.test` | Pending donor for verification demo |
 | `tutor.farai@infohubzim.test` (+3) | Verified tutors with real availability |
 
 The seed script is idempotent. It refuses non-local Supabase URLs unless
@@ -70,6 +75,28 @@ The seed script is idempotent. It refuses non-local Supabase URLs unless
   - Parent/guardian links and consent-gated visibility.
 - **Classrooms** use random database room tokens, not guessable slugs.
 
+## Admin Console & Account Lifecycle
+- **`/admin`** is role-gated and includes: overview, roles (super admin), tutor
+  verification, champion/host approval, donor verification, referral review,
+  parent-link approval, contact inbox, LMS enrolment activation and read-only
+  finance reconciliation. Every mutation writes an `audit_logs` row.
+- **First administrator:** `node scripts/grant-role.mjs admin@example.com super_admin`
+  (the account must exist in Supabase Auth first). Subsequent role changes are
+  made from `/admin/roles`.
+- **Account lifecycle:** `/forgot-password` → `/auth/callback` →
+  `/account/update-password`, plus `/account` for profile editing and safe
+  account deletion. Registration and reset links pass `emailRedirectTo` through
+  the callback.
+- **Tutor onboarding:** `/portal/tutor` lets tutor-role users create their
+  profile, weekly availability and EcoCash payout destination. New profiles are
+  pending until an admin verifies them.
+- **Parent links:** `/portal/parent` submits a consent-request; an admin
+  approves it in `/admin/parent-links` after verifying the student's consent.
+- **LMS activation:** admins activate paid enrolments by student email and
+  programme in `/admin/lms`; students then see modules and assignments.
+- **Legal:** `/privacy`, `/terms` and `/safeguarding` are public, indexed pages
+  linked from the footer and the account page.
+
 ## Production Checklist
 1. Create a Supabase project and apply migrations **001–011** in order
    (`supabase/migrations/`) via the SQL Editor or `supabase db push`.
@@ -79,7 +106,10 @@ The seed script is idempotent. It refuses non-local Supabase URLs unless
    `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_NOTIFICATION_EMAIL`,
    `GOOGLE_SITE_VERIFICATION`.
 3. Enable Supabase email confirmations and configure the production site URL
-   and redirect allow-list.
+   and redirect allow-list (the app uses `/auth/callback`).
+4. Bootstrap the first administrator with
+   `node scripts/grant-role.mjs <email> super_admin`, then use `/admin` for
+   approvals.
 4. Onboard real tutors (verification + availability) and real mentorship
    cohorts. The public LMS content is seeded by the migrations; demo accounts
    are **not** for production.
@@ -130,6 +160,7 @@ Apply migrations in order from `supabase/migrations/`:
 9. `009_parent_view.sql` — Safe linked-student view
 10. `010_lesson_participants.sql` — Safe classroom participant names
 11. `011_fix_award_reward.sql` — Reward RPC fix
+12. `012_admin_and_account_lifecycle.sql` — Admin read/write policies, parent-link requests, tutor availability writes, audit logs, finance views
 
 ## Known Limitations
 - Real iOS Safari / Android Chrome device testing is still recommended; QA used Chrome desktop + mobile/tablet emulation.
@@ -139,7 +170,10 @@ Apply migrations in order from `supabase/migrations/`:
 - EcoCash merchant API access is still approval-gated.
 - Email delivery is optional; without Resend, enquiries are saved but no notification email is sent.
 - Demo accounts must never be seeded into production.
-- Administrator onboarding/verification (tutors, champions, hosts, donors) is currently performed in Supabase Studio; a dedicated admin console is a future phase.
+- Live EcoCash collection/payout and student checkout remain deferred until
+  merchant approval; bookings are free during the pilot.
+- In-app/email notifications beyond the optional enquiry email, analytics,
+  tutor review replies and calendar integration are future work.
 
 ## Planning & Progress Tracking (Zero-Context-Bloat)
 - [docs/progress.json](docs/progress.json) — Machine-readable phase tracker

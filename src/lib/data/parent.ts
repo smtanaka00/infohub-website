@@ -23,15 +23,31 @@ export interface ParentBooking {
   completionConfirmed: boolean;
 }
 
+export interface ParentLinkRequestView {
+  id: string;
+  studentEmail: string;
+  relationship: string;
+  status: string;
+  adminNotes: string | null;
+  createdAt: string;
+}
+
 export interface ParentData {
   students: LinkedStudent[];
   bookings: ParentBooking[];
   rewardsByStudent: Array<{ studentId: string; studentName: string; points: number }>;
+  linkRequests: ParentLinkRequestView[];
 }
 
 export async function getParentData(parentId: string): Promise<ParentData> {
   const supabase = await createSupabaseServerClient();
-  if (!supabase) return { students: [], bookings: [], rewardsByStudent: [] };
+  if (!supabase)
+    return {
+      students: [],
+      bookings: [],
+      rewardsByStudent: [],
+      linkRequests: [],
+    };
 
   const { data: linked } = await supabase
     .from("parent_linked_students")
@@ -52,8 +68,25 @@ export async function getParentData(parentId: string): Promise<ParentData> {
     })
   );
 
+  const { data: requestRows } = await supabase
+    .from("parent_link_requests")
+    .select("id, student_email, relationship, status, admin_notes, created_at")
+    .eq("parent_id", parentId)
+    .order("created_at", { ascending: false });
+
+  const linkRequests = ((requestRows ?? []) as Array<Record<string, unknown>>).map(
+    (row) => ({
+      id: String(row.id),
+      studentEmail: String(row.student_email),
+      relationship: String(row.relationship),
+      status: String(row.status),
+      adminNotes: (row.admin_notes as string | null) ?? null,
+      createdAt: String(row.created_at),
+    })
+  );
+
   if (students.length === 0) {
-    return { students, bookings: [], rewardsByStudent: [] };
+    return { students, bookings: [], rewardsByStudent: [], linkRequests };
   }
 
   const studentIds = students.map((student) => student.studentId);
@@ -144,5 +177,6 @@ export async function getParentData(parentId: string): Promise<ParentData> {
       studentName: student.fullName,
       points: pointsByStudent.get(student.studentId) ?? 0,
     })),
+    linkRequests,
   };
 }

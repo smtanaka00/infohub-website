@@ -92,6 +92,17 @@ export function SiteFooter() {
           <p>
             © 2026 Info Hub Zimbabwe. Bridging the Information Gap.
           </p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-4">
+            <Link href="/privacy" className="hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-white">
+              Terms
+            </Link>
+            <Link href="/safeguarding" className="hover:text-white">
+              Safeguarding
+            </Link>
+          </nav>
           <p className="font-mono">
             Built for low-bandwidth access · Zero-commission tutoring
           </p>

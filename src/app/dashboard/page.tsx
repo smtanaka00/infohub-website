@@ -75,7 +75,10 @@ function roleLinks(roles: AppRole[]) {
     links.push({ href: "/portal/donors", label: "Donor Portal" });
   }
   if (roles.includes("tutor")) {
-    links.push({ href: "/tutor", label: "Tutor Marketplace" });
+    links.push(
+      { href: "/portal/tutor", label: "Tutor Onboarding" },
+      { href: "/tutor", label: "Tutor Marketplace" }
+    );
   }
   return links;
 }

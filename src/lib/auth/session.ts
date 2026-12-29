@@ -8,6 +8,7 @@ export interface SessionProfile {
   city_town: string | null;
   province: string | null;
   country: string | null;
+  mobile_number: string | null;
 }
 
 export interface SessionRole {
@@ -39,7 +40,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const [{ data: profile }, { data: roles }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, full_name, email, city_town, province, country")
+      .select("id, full_name, email, city_town, province, country, mobile_number")
       .eq("id", user.id)
       .maybeSingle(),
     supabase

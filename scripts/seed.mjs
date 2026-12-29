@@ -272,6 +272,44 @@ const DEMO = {
     city: "Harare",
     province: "Harare",
   },
+  admin: {
+    email: "demo.admin@infohubzim.test",
+    name: "Demo Administrator",
+    role: "super_admin",
+    city: "Harare",
+    province: "Harare",
+  },
+  student2: {
+    email: "demo.student2@infohubzim.test",
+    name: "Rudo Demo Student",
+    role: "student",
+    city: "Bulawayo",
+    province: "Bulawayo",
+  },
+  pendingTutor: {
+    email: "demo.pendingtutor@infohubzim.test",
+    name: "Pending Tutor",
+    role: "tutor",
+    status: "pending",
+    city: "Harare",
+    province: "Harare",
+  },
+  pendingHost: {
+    email: "demo.pendinghost@infohubzim.test",
+    name: "Pending Host Family",
+    role: "host_individual",
+    status: "pending",
+    city: "Harare",
+    province: "Harare",
+  },
+  pendingDonor: {
+    email: "demo.pendingdonor@infohubzim.test",
+    name: "Pending Donor Trust",
+    role: "donor",
+    status: "pending",
+    city: "Harare",
+    province: "Harare",
+  },
 };
 
 const log = (message) => console.log(`  ✓ ${message}`);
@@ -374,11 +412,75 @@ async function main() {
 
     await upsert(
       "user_roles",
-      [{ user_id: userId, role: demo.role, status: "active" }],
+      [{ user_id: userId, role: demo.role, status: demo.status ?? "active" }],
       "user_id,role"
     );
     log(`demo ${key} ${demo.email}`);
   }
+
+  // 2b. Pending review items for the admin console
+  const [pendingTutorProfile] = await upsert(
+    "tutor_profiles",
+    [
+      {
+        user_id: demoIds.pendingTutor,
+        slug: "tutor-pending-demo",
+        verification_status: "pending",
+        curricula: ["ZIMSEC"],
+        subjects: ["Mathematics"],
+        academic_levels: ["O-Level"],
+        hourly_rate_usd: 12,
+        bio: "Demo tutor awaiting verification.",
+        is_accepting_bookings: true,
+      },
+    ],
+    "user_id"
+  );
+  await remove("tutor_availability", `tutor_id=eq.${pendingTutorProfile.id}`);
+  await request(rest("tutor_availability"), {
+    method: "POST",
+    body: [
+      {
+        tutor_id: pendingTutorProfile.id,
+        day_of_week: 2,
+        start_time: "15:00",
+        end_time: "16:00",
+        is_active: true,
+      },
+    ],
+  });
+  await upsert(
+    "host_profiles",
+    [
+      {
+        user_id: demoIds.pendingHost,
+        host_category: "individual_family",
+        province: "Harare",
+        city_town: "Harare",
+        private_address: "5 Pending Close, Harare",
+        accommodation_type: "Spare bedroom",
+        capacity: 1,
+        fee_usd: 0,
+        safeguarding_signed: true,
+        verification_status: "pending",
+      },
+    ],
+    "user_id"
+  );
+  await upsert(
+    "donor_profiles",
+    [
+      {
+        user_id: demoIds.pendingDonor,
+        organisation_or_name: "Pending Donor Trust",
+        preferred_categories: [],
+        annual_capacity_usd: 1000,
+        is_verified: false,
+      },
+    ],
+    "user_id"
+  );
+  log("pending tutor, host and donor review items");
 
   // 3. Role-specific profiles
   await upsert(
@@ -446,7 +548,19 @@ async function main() {
     ],
     "parent_id,student_id"
   );
-  log("parent → student link");
+  await upsert(
+    "parent_link_requests",
+    [
+      {
+        parent_id: demoIds.parent,
+        student_email: DEMO.student2.email,
+        relationship: "Mother",
+        status: "pending",
+      },
+    ],
+    "parent_id,student_email"
+  );
+  log("parent → student link + pending link request");
 
   // 4. Paid LMS enrolment
   const programmes = await select(
@@ -501,6 +615,15 @@ async function main() {
       summary:
         "Monthly data bundle support for verified Info Hub Tutor Maths & Physics exam preparation.",
     },
+    {
+      code: "CASE-ZW-120",
+      level: "O-Level Candidate",
+      category: "Learning materials",
+      amount: 48,
+      summary:
+        "Pending review demo case for admin verification and donor matching.",
+      status: "submitted",
+    },
   ];
 
   for (const referral of referrals) {
@@ -516,13 +639,13 @@ async function main() {
           estimated_amount_usd: referral.amount,
           need_summary: referral.summary,
           consent_obtained: true,
-          verification_status: "verified",
+          verification_status: referral.status ?? "verified",
         },
       ],
       "student_reference_code"
     );
   }
-  log(`${referrals.length} verified anonymised referral cases`);
+  log(`${referrals.length} referral cases (3 verified, 1 pending review)`);
 
   await remove(
     "champion_activity_reports",
@@ -661,6 +784,41 @@ async function main() {
   );
   log("attendance, reward ledger and tutor review");
 
+  await upsert(
+    "tutor_payout_destinations",
+    [
+      {
+        tutor_id: faraiId,
+        provider: "ecocash_usd",
+        wallet_number: "+263770000000",
+        currency: "USD",
+        account_holder_name: "Farai N.",
+        verification_status: "verified",
+      },
+    ],
+    "tutor_id"
+  );
+  await upsert(
+    "payment_transactions",
+    [
+      {
+        booking_id: completedBooking.id,
+        student_id: demoIds.student,
+        tutor_id: faraiId,
+        provider: "ecocash_usd",
+        idempotency_key: "demo-payment-1",
+        provider_reference: "DEMO-ECOCASH-1",
+        agreed_lesson_fee_usd: 12,
+        third_party_fee_usd: 0.3,
+        infohub_fee_usd: 0,
+        total_charged_usd: 12.3,
+        status: "successful",
+      },
+    ],
+    "idempotency_key"
+  );
+  log("payout destination + finance transaction");
+
   // 8. Donor commitment
   const donorRows = await select(
     "donor_profiles",
@@ -719,6 +877,11 @@ async function main() {
   console.log(`  ${DEMO.champion.email}  (approved champion)`);
   console.log(`  ${DEMO.host.email}      (approved host)`);
   console.log(`  ${DEMO.donor.email}     (verified donor)`);
+  console.log(`  ${DEMO.admin.email}      (super admin)`);
+  console.log(`  ${DEMO.student2.email}   (student, no enrolment)`);
+  console.log(`  ${DEMO.pendingTutor.email} (pending tutor)`);
+  console.log(`  ${DEMO.pendingHost.email}  (pending host)`);
+  console.log(`  ${DEMO.pendingDonor.email} (pending donor)`);
   for (const tutor of TUTORS) console.log(`  ${tutor.email} (verified tutor)`);
 }
 
