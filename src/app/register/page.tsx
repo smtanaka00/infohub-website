@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { UserPlus, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -17,7 +18,67 @@ const REGISTRATION_ROLES: { value: AppRole; label: string }[] = [
   { value: "coordinator", label: "Host Families Volunteer Coordinator" },
 ];
 
+/**
+ * Where each role should land straight after signup so onboarding starts
+ * immediately instead of dumping everyone on a generic dashboard.
+ */
+const ROLE_DESTINATIONS: Record<
+  AppRole,
+  { href: string; cta: string; next: string }
+> = {
+  student: {
+    href: "/dashboard",
+    cta: "Go to Dashboard",
+    next: "your student workspace",
+  },
+  parent: {
+    href: "/dashboard",
+    cta: "Go to Dashboard",
+    next: "your parent workspace",
+  },
+  tutor: {
+    href: "/portal/tutor",
+    cta: "Continue tutor setup",
+    next: "your tutor profile, availability and payout details",
+  },
+  champion: {
+    href: "/portal/champions",
+    cta: "Continue champion setup",
+    next: "your school details and first referral",
+  },
+  host_individual: {
+    href: "/portal/host-families",
+    cta: "Continue host setup",
+    next: "your host family application",
+  },
+  host_institution: {
+    href: "/portal/host-families",
+    cta: "Continue host setup",
+    next: "your institution application",
+  },
+  coordinator: {
+    href: "/portal/host-families",
+    cta: "Continue coordinator setup",
+    next: "your coordinator application",
+  },
+  donor: {
+    href: "/portal/donors",
+    cta: "Open donor portal",
+    next: "the donor portal",
+  },
+  admin_content: { href: "/admin", cta: "Open Admin Console", next: "the admin console" },
+  admin_programme: { href: "/admin", cta: "Open Admin Console", next: "the admin console" },
+  admin_tutor_verification: {
+    href: "/admin",
+    cta: "Open Admin Console",
+    next: "the admin console",
+  },
+  admin_finance: { href: "/admin", cta: "Open Admin Console", next: "the admin console" },
+  super_admin: { href: "/admin", cta: "Open Admin Console", next: "the admin console" },
+};
+
 export default function RegisterPage() {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,6 +87,7 @@ export default function RegisterPage() {
   const [done, setDone] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [loading, setLoading] = useState(false);
+  const destination = ROLE_DESTINATIONS[role] ?? ROLE_DESTINATIONS.student;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -43,7 +105,9 @@ export default function RegisterPage() {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(
+          destination.href
+        )}`,
         data: {
           full_name: fullName,
           requested_role: role,
@@ -57,10 +121,12 @@ export default function RegisterPage() {
       return;
     }
     // When email confirmations are disabled (local dev or auto-confirm
-    // projects) signUp returns a live session; show the signed-in state
-    // instead of asking the user to confirm an email that was never sent.
+    // projects) signUp returns a live session; send the member straight to
+    // their role's onboarding instead of making them hunt for it.
     if (data.session) {
       setSignedIn(true);
+      router.push(destination.href);
+      router.refresh();
     } else {
       setDone(true);
     }
@@ -85,14 +151,14 @@ export default function RegisterPage() {
           </h2>
           <p className="mt-2 text-sm text-ink-on-soft">
             You are signed in as{" "}
-            <span className="font-semibold text-ink">{email}</span>. Your
-            workspace is ready.
+            <span className="font-semibold text-ink">{email}</span>. Next, finish{" "}
+            {destination.next}.
           </p>
           <Link
-            href="/dashboard"
+            href={destination.href}
             className="mt-4 inline-block min-h-11 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white"
           >
-            Go to Dashboard
+            {destination.cta}
           </Link>
         </div>
       ) : done ? (
@@ -104,7 +170,7 @@ export default function RegisterPage() {
           <p className="mt-2 text-sm text-ink-on-soft">
             We sent a verification link to{" "}
             <span className="font-semibold text-ink">{email}</span>. Once
-            confirmed, sign in to access your workspace.
+            confirmed, you will continue straight to {destination.next}.
           </p>
           <Link
             href="/login"

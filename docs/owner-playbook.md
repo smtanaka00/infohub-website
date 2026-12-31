@@ -131,7 +131,9 @@ The account must already exist in Supabase Auth (register normally), then:
 node scripts/grant-role.mjs admin@yourdomain.com super_admin
 ```
 
-After that, all role changes are made inside `/admin/roles`.
+After that, all role changes are made inside `/admin/roles`. From then on, signing in with
+that account takes you straight to `/admin`, and an **Admin** button appears in the site
+header for you alone.
 
 ---
 
@@ -183,10 +185,29 @@ A database trigger (`handle_new_user`, migration `006`) creates the profile and 
 on signup. Admin and donor roles can never be self-assigned. One account can hold several
 roles; the dashboard and header portal links adapt to active roles.
 
-**Important:** role *status* matters. Only `active` roles unlock role links and admin
-access. `pending`, `suspended` and `revoked` do not. The one nuance is `/portal/tutor`, which
-checks that a tutor role row exists (any status) so a pending tutor can complete onboarding —
-but their listing stays hidden until an admin verifies them.
+**Important:** role *status* matters for access. Only `active` roles unlock admin access and
+normal workspace links. `pending`, `suspended` and `revoked` do not. However, pending
+self-service roles (`tutor`, `champion`, host roles, `coordinator`) still get a
+**"Complete … setup"** link on the dashboard and can open their onboarding portal; their
+public listing or approval waits until an admin activates/verifies them. Champion and host
+portals are role-gated (champion role; host/coordinator/student role), so unrelated accounts
+see a registration card instead of the forms.
+
+### Registration routing
+
+Signup is four fields (name, role, email, password) and then goes straight to the right
+place — no generic dashboard dead-end:
+
+| Role chosen | Lands on |
+| :-- | :-- |
+| Student / Parent | `/dashboard` |
+| Tutor | `/portal/tutor` (profile → availability → payout) |
+| Champion (teacher) | `/portal/champions` (school details → first referral) |
+| Individual / Institutional Host, Coordinator | `/portal/host-families` (matching pathway) |
+
+If email confirmation is enabled, the confirmation link carries the same destination through
+`/auth/callback`, so the member arrives at their setup after confirming. Signing in later as
+an **admin** goes straight to `/admin` (see §6.1).
 
 ---
 
@@ -387,6 +408,13 @@ commitment attempt and starts **unverified**.
 
 ### 6.1 How access works
 
+- **Signing in as an admin lands you in `/admin` automatically** — no URL typing. After
+  sign-in the login page checks the account's active roles and redirects admins there;
+  everyone else goes to `/dashboard`.
+- Once signed in, an **Admin** button appears in the site header (desktop and mobile menu)
+  for admin accounts only, plus an **Admin Console** link on the dashboard. Everyone else
+  sees neither. The header link re-checks on every navigation, so it appears immediately
+  after login and disappears after sign-out.
 - `src/app/admin/layout.tsx` calls `getAdminUser()` on every request. It returns a user only
   if they hold an **active** admin role (`admin_content`, `admin_programme`,
   `admin_tutor_verification`, `admin_finance`, `super_admin`).
@@ -524,7 +552,8 @@ SQL. This is worth building before staff scale up.
 
 ### 6.5 Admin demo script (10–12 minutes)
 
-1. Sign in as `demo.admin@infohubzim.test` and open `/admin`.
+1. Sign in as `demo.admin@infohubzim.test` — you land on `/admin` automatically, and the
+   header now shows an **Admin** button.
 2. Walk the overview counts and "Needs attention".
 3. **Roles** → activate a pending role for a freshly registered account (or a seeded one).
 4. **Tutors** → verify `demo.pendingtutor@infohubzim.test`; toggle *Pause bookings* and back.
@@ -601,7 +630,7 @@ Once the site is live, use this routine to keep queues moving and learners unblo
 | Audit log viewer | Not built (DB only) |
 | Email notifications | Optional Resend for enquiries only |
 | Classroom video | Public Jitsi room keyed by random token; no moderator/JWT |
-| Header | Not auth-aware; "Portal" always goes to `/dashboard` |
+| Header | Shows an Admin button only to admins; the general "Portal" link still goes to `/dashboard` |
 | Rewards page | Shows the last 6 transactions only (dashboard shows the true total) |
 
 **Known admin gaps to be aware of:** no screens yet for opportunities/events/brochure

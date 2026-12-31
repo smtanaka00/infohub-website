@@ -34,9 +34,12 @@ export default function ChampionsPage() {
           awareness materials, and a confidential referral pathway for students
           facing financial barriers.
         </p>
-        <div className="mt-7">
-          <ButtonLink href="/contact" variant="primary">
-            Volunteer as an Opportunity Champion
+        <div className="mt-7 flex flex-wrap gap-3">
+          <ButtonLink href="/register" variant="primary">
+            Register as a Champion
+          </ButtonLink>
+          <ButtonLink href="/portal/champions" variant="secondary">
+            Open Champion Portal
           </ButtonLink>
         </div>
       </div>

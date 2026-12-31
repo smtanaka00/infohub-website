@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { HostFamiliesPortalView } from "@/components/portal/HostFamiliesPortalView";
 import { getSessionUser } from "@/lib/auth/session";
@@ -13,8 +14,52 @@ export const metadata = buildMetadata({
   noIndex: true,
 });
 
+const HOST_PORTAL_ROLES = new Set([
+  "host_individual",
+  "host_institution",
+  "coordinator",
+  "student",
+]);
+
+function HostRoleRequired() {
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-8 text-center">
+      <h2 className="font-display text-2xl font-bold text-ink">
+        A host or student role is required
+      </h2>
+      <p className="mx-auto mt-2 max-w-xl text-sm text-ink-muted">
+        This portal is for host families, volunteer coordinators, and students
+        requesting free accommodation. Create a free account with the matching
+        role to continue.
+      </p>
+      <div className="mt-4 flex flex-wrap justify-center gap-3">
+        <Link
+          href="/register"
+          className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white"
+        >
+          Create an Account
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex min-h-11 items-center rounded-xl border border-line bg-canvas px-5 py-2.5 text-sm font-semibold text-ink"
+        >
+          Contact Info Hub
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 async function HostFamiliesContent() {
   const user = await getSessionUser();
+  const canUsePortal = (user?.roles ?? []).some((entry) =>
+    HOST_PORTAL_ROLES.has(entry.role)
+  );
+
+  if (user && !canUsePortal) {
+    return <HostRoleRequired />;
+  }
+
   const data = user
     ? await getHostData(user.id)
     : { host: null, coordinator: null, requests: [] };

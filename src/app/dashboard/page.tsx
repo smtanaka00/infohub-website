@@ -54,36 +54,57 @@ function formatDate(value: string) {
   });
 }
 
-function roleLinks(roles: AppRole[]) {
+function roleLinks(activeRoles: AppRole[], pendingRoles: AppRole[]) {
   const links: Array<{ href: string; label: string }> = [];
-  if (ADMIN_ROLES.some((role) => roles.includes(role))) {
-    links.push({ href: "/admin", label: "Admin Console" });
+  const add = (href: string, label: string) => {
+    if (!links.some((link) => link.href === href)) {
+      links.push({ href, label });
+    }
+  };
+
+  if (ADMIN_ROLES.some((role) => activeRoles.includes(role))) {
+    add("/admin", "Admin Console");
   }
-  if (roles.includes("student") || roles.includes("parent")) {
-    links.push({ href: "/portal/learning", label: "Learning Portal" });
+  if (activeRoles.includes("student") || activeRoles.includes("parent")) {
+    add("/portal/learning", "Learning Portal");
   }
-  if (roles.includes("parent")) {
-    links.push({ href: "/portal/parent", label: "Parent Dashboard" });
+  if (activeRoles.includes("parent")) {
+    add("/portal/parent", "Parent Dashboard");
   }
-  if (roles.includes("champion")) {
-    links.push({ href: "/portal/champions", label: "Champions Portal" });
+  if (activeRoles.includes("champion")) {
+    add("/portal/champions", "Champions Portal");
   }
   if (
-    roles.includes("host_individual") ||
-    roles.includes("host_institution") ||
-    roles.includes("coordinator")
+    activeRoles.includes("host_individual") ||
+    activeRoles.includes("host_institution") ||
+    activeRoles.includes("coordinator")
   ) {
-    links.push({ href: "/portal/host-families", label: "Host Families" });
+    add("/portal/host-families", "Host Families");
   }
-  if (roles.includes("donor")) {
-    links.push({ href: "/portal/donors", label: "Donor Portal" });
+  if (activeRoles.includes("donor")) {
+    add("/portal/donors", "Donor Portal");
   }
-  if (roles.includes("tutor")) {
-    links.push(
-      { href: "/portal/tutor", label: "Tutor Onboarding" },
-      { href: "/tutor", label: "Tutor Marketplace" }
-    );
+  if (activeRoles.includes("tutor")) {
+    add("/portal/tutor", "Tutor Onboarding");
+    add("/tutor", "Tutor Marketplace");
   }
+
+  // Pending self-service roles can still start onboarding immediately; the
+  // portal shows the approval state until an admin activates the role.
+  if (pendingRoles.includes("tutor")) {
+    add("/portal/tutor", "Complete tutor setup");
+  }
+  if (pendingRoles.includes("champion")) {
+    add("/portal/champions", "Complete champion setup");
+  }
+  if (
+    pendingRoles.some((role) =>
+      ["host_individual", "host_institution", "coordinator"].includes(role)
+    )
+  ) {
+    add("/portal/host-families", "Complete host setup");
+  }
+
   return links;
 }
 
@@ -137,7 +158,7 @@ function SignedInDashboard({
 }) {
   const active = activeRoleIds(user);
   const pending = pendingRoleIds(user);
-  const links = roleLinks(active);
+  const links = roleLinks(active, pending);
 
   return (
     <>
@@ -231,7 +252,8 @@ function SignedInDashboard({
             {pending
               .map((role) => ROLE_DIRECTORY[role]?.label ?? role)
               .join(", ")}{" "}
-            — Info Hub reviews these before granting workspace access.
+            — you can start setup now using the links below; Info Hub activates
+            the role after review.
           </p>
         </div>
       )}

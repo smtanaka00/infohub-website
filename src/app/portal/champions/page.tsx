@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { ChampionsPortalView } from "@/components/portal/ChampionsPortalView";
 import { getSessionUser } from "@/lib/auth/session";
@@ -13,8 +14,45 @@ export const metadata = buildMetadata({
   noIndex: true,
 });
 
+function ChampionRoleRequired() {
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-8 text-center">
+      <h2 className="font-display text-2xl font-bold text-ink">
+        A champion role is required
+      </h2>
+      <p className="mx-auto mt-2 max-w-xl text-sm text-ink-muted">
+        This portal is for teachers and school staff registered as Opportunity
+        Champions. Create a free account with the Champion role to submit
+        confidential referrals and workshop reports.
+      </p>
+      <div className="mt-4 flex flex-wrap justify-center gap-3">
+        <Link
+          href="/register"
+          className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white"
+        >
+          Register as a Champion
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex min-h-11 items-center rounded-xl border border-line bg-canvas px-5 py-2.5 text-sm font-semibold text-ink"
+        >
+          Contact Info Hub
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 async function ChampionsContent() {
   const user = await getSessionUser();
+  const hasChampionRole = (user?.roles ?? []).some(
+    (entry) => entry.role === "champion"
+  );
+
+  if (user && !hasChampionRole) {
+    return <ChampionRoleRequired />;
+  }
+
   const data = user
     ? await getChampionData(user.id)
     : { profile: null, referrals: [], reports: [] };
