@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SOCIAL_LINKS } from "@/data/social";
 import {
   DEFAULT_DESCRIPTION,
   SITE_NAME,
@@ -27,6 +28,7 @@ export function SiteJsonLd() {
             name: "Zimbabwe",
           },
           knowsLanguage: ["en", "sn"],
+          sameAs: SOCIAL_LINKS.map((link) => link.href),
           contactPoint: {
             "@type": "ContactPoint",
             contactType: "customer support",

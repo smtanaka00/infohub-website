@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { InfoHubLogo, InfoHubMark } from "@/components/brand/InfoHubLogo";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 
 const FOOTER_COLUMNS = [
   {
@@ -65,6 +66,14 @@ export function SiteFooter() {
               Turning information into opportunities for students, tutors,
               teachers, and entrepreneurs.
             </p>
+            <div className="mt-5">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                Follow Info Hub
+              </p>
+              <div className="mt-2.5">
+                <SocialLinks tone="dark" />
+              </div>
+            </div>
           </div>
 
           {FOOTER_COLUMNS.map((col) => (

@@ -1,6 +1,8 @@
-import { MapPin, Mail, Clock } from "lucide-react";
+import { MapPin, Mail, Clock, MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { SocialLinks } from "@/components/layout/SocialLinks";
+import { WHATSAPP_LINK } from "@/data/social";
 import { buildMetadata } from "@/lib/seo";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 
@@ -51,6 +53,20 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
+              <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-secondary-text" />
+              <div>
+                <p className="font-semibold text-ink">WhatsApp</p>
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink-muted hover:text-primary-text hover:underline"
+                >
+                  Chat with us on +263 71 444 8210
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-secondary-text" />
               <div>
                 <p className="font-semibold text-ink">Response Window</p>
@@ -58,6 +74,15 @@ export default function ContactPage() {
                   Monday – Friday · 08:00 – 17:00 CAT
                 </p>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-secondary-text">
+              Follow Info Hub
+            </p>
+            <div className="mt-2.5">
+              <SocialLinks tone="light" showLabels />
             </div>
           </div>
         </div>
