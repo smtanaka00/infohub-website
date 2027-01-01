@@ -11,6 +11,7 @@ import {
   StatusBadge,
 } from "@/components/admin/AdminChrome";
 import { AdminActionForm } from "@/components/admin/AdminActionForm";
+import { AdminTable } from "@/components/admin/AdminTable";
 
 export const instant = false;
 
@@ -45,89 +46,104 @@ export default async function AdminHostsPage({
         title="Host Families"
         description="Private addresses are visible only to authorised programme staff. Approval authorises central matching."
       >
-        {hosts.length === 0 ? (
-          <p className="text-sm text-ink-muted">No host profiles yet.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-line text-xs uppercase tracking-wider text-ink-muted">
-                  <th className="py-2 pr-3 font-mono">Host</th>
-                  <th className="py-2 pr-3 font-mono">Location</th>
-                  <th className="py-2 pr-3 font-mono">Private address</th>
-                  <th className="py-2 pr-3 font-mono">Capacity</th>
-                  <th className="py-2 pr-3 font-mono">Status</th>
-                  <th className="py-2 pr-3 font-mono">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {hosts.map((row) => (
-                  <tr key={row.id} className="border-b border-line/70 align-top">
-                    <td className="py-3 pr-3">
-                      <p className="font-semibold text-ink">
-                        {row.profile?.full_name ?? "Unknown host"}
-                      </p>
-                      <p className="text-xs text-ink-muted">
-                        {row.profile?.email ?? row.user_id}
-                      </p>
-                      <p className="text-xs text-ink-muted">
-                        {row.host_category.replaceAll("_", " ")}
-                        {row.organisation_name
-                          ? ` · ${row.organisation_name}`
-                          : ""}
-                      </p>
-                    </td>
-                    <td className="py-3 pr-3 text-xs text-ink-muted">
-                      {row.city_town}, {row.province}
-                    </td>
-                    <td className="py-3 pr-3 text-xs text-ink-muted">
-                      {row.private_address}
-                    </td>
-                    <td className="py-3 pr-3 text-xs">
-                      {row.capacity} · {row.accommodation_type}
-                    </td>
-                    <td className="py-3 pr-3">
-                      <StatusBadge status={row.verification_status} />
-                    </td>
-                    <td className="py-3 pr-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {row.verification_status !== "approved" && (
-                          <AdminActionForm
-                            entity="host"
-                            id={row.id}
-                            status="approved"
-                            returnTo="/admin/hosts"
-                            label="Approve"
-                            variant="primary"
-                          />
-                        )}
-                        {row.verification_status !== "rejected" && (
-                          <AdminActionForm
-                            entity="host"
-                            id={row.id}
-                            status="rejected"
-                            returnTo="/admin/hosts"
-                            label="Reject"
-                            variant="danger"
-                          />
-                        )}
-                        {row.verification_status === "approved" && (
-                          <AdminActionForm
-                            entity="host"
-                            id={row.id}
-                            status="suspended"
-                            returnTo="/admin/hosts"
-                            label="Suspend"
-                          />
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        <AdminTable
+          rows={hosts}
+          getKey={(row) => row.id}
+          empty={<p className="text-sm text-ink-muted">No host profiles yet.</p>}
+          columns={[
+            {
+              key: "host",
+              header: "Host",
+              render: (row) => (
+                <div>
+                  <p className="font-semibold text-ink">
+                    {row.profile?.full_name ?? "Unknown host"}
+                  </p>
+                  <p className="text-xs text-ink-muted">
+                    {row.profile?.email ?? row.user_id}
+                  </p>
+                  <p className="text-xs text-ink-muted">
+                    {row.host_category.replaceAll("_", " ")}
+                    {row.organisation_name
+                      ? ` · ${row.organisation_name}`
+                      : ""}
+                  </p>
+                </div>
+              ),
+            },
+            {
+              key: "location",
+              header: "Location",
+              render: (row) => (
+                <span className="text-xs text-ink-muted">
+                  {row.city_town}, {row.province}
+                </span>
+              ),
+            },
+            {
+              key: "address",
+              header: "Private address",
+              render: (row) => (
+                <span className="text-xs text-ink-muted">
+                  {row.private_address}
+                </span>
+              ),
+            },
+            {
+              key: "capacity",
+              header: "Capacity",
+              render: (row) => (
+                <span className="text-xs">
+                  {row.capacity} · {row.accommodation_type}
+                </span>
+              ),
+            },
+            {
+              key: "status",
+              header: "Status",
+              render: (row) => (
+                <StatusBadge status={row.verification_status} />
+              ),
+            },
+            {
+              key: "actions",
+              header: "Actions",
+              render: (row) => (
+                <div className="flex flex-wrap gap-1.5">
+                  {row.verification_status !== "approved" && (
+                    <AdminActionForm
+                      entity="host"
+                      id={row.id}
+                      status="approved"
+                      returnTo="/admin/hosts"
+                      label="Approve"
+                      variant="primary"
+                    />
+                  )}
+                  {row.verification_status !== "rejected" && (
+                    <AdminActionForm
+                      entity="host"
+                      id={row.id}
+                      status="rejected"
+                      returnTo="/admin/hosts"
+                      label="Reject"
+                      variant="danger"
+                    />
+                  )}
+                  {row.verification_status === "approved" && (
+                    <AdminActionForm
+                      entity="host"
+                      id={row.id}
+                      status="suspended"
+                      returnTo="/admin/hosts"
+                      label="Suspend"
+                    />
+                  )}
+                </div>
+              ),
+            },
+          ]}
+        />
       </AdminSection>
 
       <AdminSection

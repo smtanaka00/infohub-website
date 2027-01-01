@@ -393,6 +393,9 @@ commitment attempt and starts **unverified**.
 
 ### 5.9 Account lifecycle
 
+The account page is reachable from the **header** (your initial/first name) and the
+**"Manage account"** button on the dashboard.
+
 - **Forgot password** → `/forgot-password` sends a Supabase recovery email that lands on
   `/auth/callback` → `/account/update-password`.
 - **Profile** (`/account`) — full name, city, province, mobile.
@@ -428,6 +431,10 @@ commitment attempt and starts **unverified**.
 - Navigation is built per role, so a finance admin literally does not see the Tutors tab.
 
 ### 6.2 Tab-by-tab reference
+
+Every admin queue is responsive: on phones, tablets and small laptops each row becomes a labelled card
+(no left-to-right scrolling), while desktop keeps the compact table. The tab bar wraps onto
+multiple lines instead of scrolling sideways.
 
 #### Overview — `/admin`
 

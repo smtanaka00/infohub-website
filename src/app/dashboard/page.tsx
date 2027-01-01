@@ -8,6 +8,7 @@ import {
   Database,
   LogOut,
   ShieldCheck,
+  UserRound,
   Video,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
@@ -178,15 +179,24 @@ function SignedInDashboard({
             workspaces and records you can access.
           </p>
         </div>
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-canvas-muted"
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/account"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
           >
-            <LogOut className="h-4 w-4" />
-            Sign Out
-          </button>
-        </form>
+            <UserRound className="h-4 w-4" />
+            Manage account
+          </Link>
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-canvas-muted"
+            >
+              <LogOut className="h-4 w-4" />
+              Sign Out
+            </button>
+          </form>
+        </div>
       </div>
 
       {!configured && (

@@ -14,7 +14,7 @@ export function AdminNav({ links }: { links: AdminNavLink[] }) {
   return (
     <nav
       aria-label="Admin sections"
-      className="flex gap-1 overflow-x-auto border-b border-line pb-3"
+      className="flex flex-wrap gap-1 border-b border-line pb-3"
     >
       {links.map((link) => {
         const active =

@@ -11,6 +11,7 @@ import {
   StatusBadge,
 } from "@/components/admin/AdminChrome";
 import { AdminActionForm } from "@/components/admin/AdminActionForm";
+import { AdminTable } from "@/components/admin/AdminTable";
 import { AdminSubmitButton } from "@/components/admin/AdminSubmitButton";
 import { adminUpdate } from "@/app/actions/admin";
 
@@ -79,61 +80,68 @@ export default async function AdminLmsPage({
         title="Enrolments"
         description="Revoking an enrolment locks the learning portal on the next request."
       >
-        {data.enrolments.length === 0 ? (
-          <p className="text-sm text-ink-muted">No enrolments yet.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-line text-xs uppercase tracking-wider text-ink-muted">
-                  <th className="py-2 pr-3 font-mono">Student</th>
-                  <th className="py-2 pr-3 font-mono">Programme</th>
-                  <th className="py-2 pr-3 font-mono">Status</th>
-                  <th className="py-2 pr-3 font-mono">Payment</th>
-                  <th className="py-2 pr-3 font-mono">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.enrolments.map((row) => (
-                  <tr key={row.id} className="border-b border-line/70">
-                    <td className="py-3 pr-3">
-                      <p className="font-semibold text-ink">
-                        {row.student?.full_name ?? "Unknown student"}
-                      </p>
-                      <p className="text-xs text-ink-muted">
-                        {row.student?.email ?? row.student_id}
-                      </p>
-                    </td>
-                    <td className="py-3 pr-3 text-xs text-ink-muted">
-                      {row.programmeTitle ?? row.programme_id}
-                    </td>
-                    <td className="py-3 pr-3">
-                      <StatusBadge status={row.status} />
-                    </td>
-                    <td className="py-3 pr-3 text-xs">
-                      {row.payment_verified ? "verified" : "pending"}
-                    </td>
-                    <td className="py-3 pr-3">
-                      {row.status !== "revoked" && (
-                        <AdminActionForm
-                          entity="enrolment"
-                          status="revoked"
-                          returnTo="/admin/lms"
-                          label="Revoke"
-                          variant="danger"
-                          extra={{
-                            studentEmail: row.student?.email ?? "",
-                            programmeSlug: row.programmeSlug ?? "",
-                          }}
-                        />
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+        <AdminTable
+          rows={data.enrolments}
+          getKey={(row) => row.id}
+          empty={<p className="text-sm text-ink-muted">No enrolments yet.</p>}
+          columns={[
+            {
+              key: "student",
+              header: "Student",
+              render: (row) => (
+                <div>
+                  <p className="font-semibold text-ink">
+                    {row.student?.full_name ?? "Unknown student"}
+                  </p>
+                  <p className="text-xs text-ink-muted">
+                    {row.student?.email ?? row.student_id}
+                  </p>
+                </div>
+              ),
+            },
+            {
+              key: "programme",
+              header: "Programme",
+              render: (row) => (
+                <span className="text-xs text-ink-muted">
+                  {row.programmeTitle ?? row.programme_id}
+                </span>
+              ),
+            },
+            {
+              key: "status",
+              header: "Status",
+              render: (row) => <StatusBadge status={row.status} />,
+            },
+            {
+              key: "payment",
+              header: "Payment",
+              render: (row) => (
+                <span className="text-xs">
+                  {row.payment_verified ? "verified" : "pending"}
+                </span>
+              ),
+            },
+            {
+              key: "actions",
+              header: "Actions",
+              render: (row) =>
+                row.status !== "revoked" ? (
+                  <AdminActionForm
+                    entity="enrolment"
+                    status="revoked"
+                    returnTo="/admin/lms"
+                    label="Revoke"
+                    variant="danger"
+                    extra={{
+                      studentEmail: row.student?.email ?? "",
+                      programmeSlug: row.programmeSlug ?? "",
+                    }}
+                  />
+                ) : null,
+            },
+          ]}
+        />
       </AdminSection>
     </>
   );

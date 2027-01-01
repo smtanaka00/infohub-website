@@ -53,7 +53,15 @@ export default async function AccountPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-      <Badge variant="primary">Your Account</Badge>
+      <Link
+        href="/dashboard"
+        className="text-sm font-semibold text-primary-text hover:underline"
+      >
+        ← Back to dashboard
+      </Link>
+      <Badge variant="primary" className="mt-4">
+        Your Account
+      </Badge>
       <h1 className="mt-3 font-display text-3xl font-extrabold text-ink">
         Account & security
       </h1>

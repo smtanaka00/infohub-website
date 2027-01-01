@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { InfoHubLogo } from "@/components/brand/InfoHubLogo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { AdminHeaderLink } from "@/components/layout/AdminHeaderLink";
+import { SessionHeaderLinks } from "@/components/layout/SessionHeaderLinks";
 
 const NAV_LINKS = [
   { href: "/opportunities", label: "Opportunities" },
@@ -126,16 +126,16 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas-muted hover:text-ink ${FOCUS_RING}`}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[13px] font-medium text-ink-muted transition-colors hover:bg-canvas-muted hover:text-ink ${FOCUS_RING}`}
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 xl:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <Suspense fallback={null}>
-            <AdminHeaderLink />
+            <SessionHeaderLinks />
           </Suspense>
           <ThemeToggle />
           <Link
@@ -202,7 +202,7 @@ export function SiteHeader() {
             </Link>
             <div onClick={closeMenu}>
               <Suspense fallback={null}>
-                <AdminHeaderLink variant="mobile" />
+                <SessionHeaderLinks variant="mobile" />
               </Suspense>
             </div>
             <div className="mt-2">
